@@ -213,11 +213,15 @@ function Install-PlatefinLab {
     Write-Host ''
     Write-Host '설치가 끝났습니다. VS Code가 실습 폴더(~/platefin-lab)를 엽니다.' -ForegroundColor Green
     Write-Host '  1) 왼쪽 아래에 WSL: Ubuntu-24.04가 보이면 위쪽 메뉴 Terminal > New Terminal(아래쪽 창)'
-    Write-Host '     폴더를 믿는지 묻는 창(Do you trust the authors...)이 나오면 Yes, I trust the authors'
-    Write-Host '  2) Claude Code 켜기: claude 입력 → Enter → 처음이면 브라우저에서 Claude 로그인(Windows의 로그인과 따로)'
-    Write-Host '  3) 입력란이 보이면 /1 입력 → 표가 나오면 준비 끝'
-    Write-Host 'Claude Code 확장(채팅 창)은 WSL 창에 다시 설치(Install in WSL: Ubuntu-24.04)하고 로그인도 다시 해야 씁니다. 실습은 터미널로 합니다.'
-    Write-Host '다음부터는 VS Code를 열면 보통 이 창이 다시 열립니다. 안 열리면 File > Open Recent에서 [WSL: Ubuntu-24.04]가 붙은 platefin-lab을 고릅니다.'
+    Write-Host '     폴더를 믿는지 묻는 창(Do you trust the authors...)이 나오면'
+    Write-Host '     Trust Folder & Continue(또는 Yes, I trust the authors)'
+    Write-Host '  2) Claude Code 켜기: claude 입력 → Enter → 처음이면 Enter 두 번 → 브라우저에서 Claude 로그인'
+    Write-Host '     (Windows에서 Claude에 로그인했어도 WSL에서 한 번 더) → 입력란이 보일 때까지 Enter'
+    Write-Host '  3) /1 입력 → Enter → 표가 나오면 준비 끝'
+    Write-Host 'Claude Code 확장(채팅 창)은 실습에 필요 없습니다(실습은 터미널로 합니다).'
+    Write-Host '  쓰려면 강의 뒤에 WSL 창에서 다시 설치(Install in WSL: Ubuntu-24.04)하고, 로그인을 물으면 로그인합니다.'
+    Write-Host '다음부터는 VS Code를 열면 보통 이 창이 다시 열립니다.'
+    Write-Host '  안 열리면 File > Open Recent에서 [WSL: Ubuntu-24.04]가 붙은 platefin-lab을 고릅니다.'
     & $code --remote "wsl+$Distro" "$linuxHome/platefin-lab"
 }
 

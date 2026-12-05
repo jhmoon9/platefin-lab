@@ -13,10 +13,10 @@ Windows 노트북은 아래 한 줄로 실습 프로그램을 설치하고, 맥�
    ```
 
 3. 관리자 확인 창은 **예**를 누릅니다. "PC를 다시 시작"이 나오면 다시 시작한 뒤 1–2번을 한 번 더 합니다. Ubuntu 영문 이름은 Enter, 암호는 두 번 넣습니다(화면에 보이지 않습니다).
-4. VS Code가 열리고 왼쪽 아래에 `WSL: Ubuntu-24.04`가 보이면 설치가 끝난 것입니다. 폴더를 믿는지 묻는 창(Do you trust the authors…)이 나오면 **Yes, I trust the authors**를 누릅니다.
-5. **Claude Code 켜기**: 위쪽 메뉴 Terminal > New Terminal → `claude` → Enter → 로그인(Windows에서 로그인했어도 WSL에서 한 번 더) → 입력란에 `/1`.
+4. VS Code가 열리고 왼쪽 아래에 `WSL: Ubuntu-24.04`가 보이면 설치가 끝난 것입니다.
+5. **Claude Code 켜기**: 위쪽 메뉴 Terminal > New Terminal(한국어 화면은 터미널 > 새 터미널)을 누릅니다. 폴더를 믿는지 묻는 창(Do you trust the authors…)이 나오면 **Trust Folder & Continue**(또는 **Yes, I trust the authors**)를 누릅니다. 아래쪽 터미널에 `claude` → Enter → 처음 한 번은 Enter를 두 번 누르고 브라우저에서 로그인(Windows에서 로그인했어도 WSL에서 한 번 더) → 입력란이 보일 때까지 Enter → `/1` → Enter.
 
-Windows의 VS Code에서 Claude Code 확장(채팅 창)을 쓰던 분은, WSL 창에서 확장을 다시 설치(**Install in WSL: Ubuntu-24.04**)하고 로그인도 다시 합니다. 실습은 확장 없이 터미널로 합니다.
+Claude Code 확장(채팅 창)은 실습에 필요 없습니다(실습은 터미널로 합니다). Windows의 VS Code에서 확장을 쓰던 분이 WSL 창에서도 쓰려면, 강의 뒤나 집에서 확장을 다시 설치(**Install in WSL: Ubuntu-24.04**, 약 200 MB)하고, 로그인 화면이 나오면 로그인도 다시 합니다.
 
 집에서 설치를 끝낸 분도 강의 날 같은 한 줄을 실행하면, 확인과 최신 실습 파일 받기만 하고 VS Code를 엽니다.
 설치는 1교시 동안 이어지므로 창과 노트북 덮개를 닫지 않습니다. 자세한 안내와 문제 해결은 [install 폴더](install/README.md)에 있습니다.
@@ -34,7 +34,7 @@ Windows의 VS Code에서 Claude Code 확장(채팅 창)을 쓰던 분은, WSL �
 
 ## 강의 날(2교시)
 
-**Claude Code 켜기**: VS Code(맥은 브라우저 실습 컴퓨터)의 터미널에 `claude` → Enter. 입력란이 보이면 `/1`을 입력합니다.
+**Claude Code 켜기**: VS Code(맥은 브라우저 실습 컴퓨터)의 터미널에 `claude` → Enter. 입력란이 보이면 `/1`을 입력하고 Enter를 누릅니다. 다음 번호는 강의 화면에 맞추어 입력합니다.
 
 | 입력 | 하는 일 | 이렇게 나오면 성공 |
 |---|---|---|
@@ -47,8 +47,8 @@ Windows의 VS Code에서 Claude Code 확장(채팅 창)을 쓰던 분은, WSL �
 
 - 값이 맞으면 초록 포스트잇을 붙이고, 막히면 손을 듭니다.
 - 결과 그림은 왼쪽 파일 목록에서 `platefin/results`의 PNG 파일을 누르면 보입니다.
-- 번호를 넣으면 그 번호의 프롬프트(Claude에게 보내는 요청 글)가 그대로 갑니다. 프롬프트 원문은 [`prompts.txt`](prompts.txt)에 있습니다.
-- Claude Code 확장(채팅 창)에서도 아래쪽 입력란에 같은 번호를 넣을 수 있습니다. 실행해도 되는지 물으면 **Yes**를 누릅니다.
+- 번호를 넣으면 그 번호의 프롬프트(요청문: Claude에게 보내는 작업 지시)가 그대로 갑니다. 원문은 [`prompts.txt`](prompts.txt)에 있으며, 실습에서는 복사해 넣지 않고 번호만 입력합니다.
+- 강의 뒤 Claude Code 확장(채팅 창)을 쓸 때도 아래쪽 입력란에 같은 번호를 넣을 수 있습니다. 실행해도 되는지 물으면 **Yes**를 누릅니다. 강의 실습은 터미널로 합니다.
 - Claude 무료 계정의 경우 실습에서 실제 실행이 제한될 수 있습니다. 이때는 아래 명령으로 같은 계산을 볼 수 있습니다.
 
 ## Claude 없이 계산만 해 보기
