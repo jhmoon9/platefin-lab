@@ -14,11 +14,13 @@ Windows 노트북은 아래 한 줄로 실습 프로그램을 설치하고, 맥�
 
 3. 관리자 확인 창은 **예**를 누릅니다. "PC를 다시 시작"이 나오면 다시 시작한 뒤 1–2번을 한 번 더 합니다. Ubuntu 영문 이름은 Enter, 암호는 두 번 넣습니다(화면에 보이지 않습니다).
 4. VS Code가 열리고 왼쪽 아래에 `WSL: Ubuntu-24.04`가 보이면 설치가 끝난 것입니다.
-5. **Claude Code 켜기**: 위쪽 메뉴 Terminal > New Terminal(한국어 화면은 터미널 > 새 터미널)을 누릅니다. 폴더를 믿는지 묻는 창(Do you trust the authors…)이 나오면 **Trust Folder & Continue**(또는 **Yes, I trust the authors**)를 누릅니다. 아래쪽 터미널에 `claude` → Enter → 처음 한 번은 Enter를 두 번 누르고 브라우저에서 로그인(Windows에서 로그인했어도 WSL에서 한 번 더) → 입력란이 보일 때까지 Enter → `/1` → Enter.
+5. **Claude Code 확장(채팅 창) 다시 설치(처음 한 번)**: WSL은 Windows 안에 따로 만든 리눅스(가상 환경)라서, Windows에 설치한 Claude Code 확장과 로그인이 WSL 창으로 넘어오지 않습니다. 강의 날 강의장에서는 무선망이 느려지지 않도록 아래 첫 항목(새 터미널과 폴더 신뢰)만 하고, 확장 설치와 채팅 창 로그인은 강의 뒤에 합니다(실습에 쓰는 터미널 로그인은 6번에서 합니다).
+   - 먼저 위쪽 메뉴 Terminal > New Terminal(한국어 화면은 터미널 > 새 터미널)을 누릅니다. 폴더를 믿는지 묻는 창(Do you trust the authors…)이 나오면 **Trust Folder & Continue**(한국어 화면은 '폴더 신뢰 및 계속', 또는 **Yes, I trust the authors**)를 누릅니다. 폴더를 믿기 전에는 확장이 꺼져 있고, Windows에 확장이 있던 분에게는 설치 단추도 보이지 않습니다. 이 창을 닫았거나 Cancel을 눌렀으면 Terminal > New Terminal을 한 번 더 누르면 같은 창이 다시 나옵니다.
+   - 왼쪽 막대의 확장 단추(네모 네 개 모양)를 누르고, 위쪽 검색 칸에 Claude Code를 입력해 Anthropic이 만든 **Claude Code for VS Code**를 찾습니다. **Install in WSL: Ubuntu-24.04**(한국어 화면은 'WSL: Ubuntu-24.04에 설치')를 누릅니다. 이 단추가 없으면 **Install**(한국어 화면은 '설치')을 누릅니다. 확장 파일은 약 200 MB입니다. 믿는지 또 물으면 **Trust**(한국어 화면은 '신뢰')가 들어간 단추를 누릅니다.
+   - 설치가 끝나면(영어 안내 화면 Get started with Claude Code가 열리면 닫아도 됩니다) 오른쪽 아래의 **Claude Code**를 눌러 채팅 창을 엽니다. 로그인 화면이 나오면 **Claude.ai Subscription**을 누릅니다. 외부 웹 사이트를 여는지 묻는 창(Do you want Code to open the external website?)이 나오면 **Open**(한국어 화면은 '열기')을 누르고, 브라우저에서 다시 로그인합니다. 채팅 창 아래에 입력란이 보이면 끝입니다. 로그인이 안 되면 6번으로 넘어가 터미널에서 로그인합니다.
+6. **Claude Code 켜기**: 아래쪽 터미널(안 보이면 위쪽 메뉴 Terminal > New Terminal)에 `claude` → Enter → 처음 한 번은 입력란이 보일 때까지 Enter(로그인을 물으면 브라우저에서 로그인) → `/1` → Enter.
 
-Claude Code 확장(채팅 창)은 실습에 필요 없습니다(실습은 터미널로 합니다). Windows의 VS Code에서 확장을 쓰던 분이 WSL 창에서도 쓰려면, 강의 뒤나 집에서 확장을 다시 설치(**Install in WSL: Ubuntu-24.04**, 약 200 MB)하고, 로그인 화면이 나오면 로그인도 다시 합니다.
-
-집에서 설치를 끝낸 분도 강의 날 같은 한 줄을 실행하면, 확인과 최신 실습 파일 받기만 하고 VS Code를 엽니다.
+집에서 설치를 끝낸 분도 강의 날 같은 한 줄을 실행하면, 확인과 최신 실습 파일 받기만 하고 VS Code를 엽니다(5번은 다시 하지 않아도 됩니다).
 설치는 1교시 동안 이어지므로 창과 노트북 덮개를 닫지 않습니다. 자세한 안내와 문제 해결은 [install 폴더](install/README.md)에 있습니다.
 
 ## 맥, 또는 Windows 설치가 안 될 때: 브라우저 실습 컴퓨터
@@ -48,7 +50,7 @@ Claude Code 확장(채팅 창)은 실습에 필요 없습니다(실습은 터미
 - 값이 맞으면 초록 포스트잇을 붙이고, 막히면 손을 듭니다.
 - 결과 그림은 왼쪽 파일 목록에서 `platefin/results`의 PNG 파일을 누르면 보입니다.
 - 번호를 넣으면 그 번호의 프롬프트(요청문: Claude에게 보내는 작업 지시)가 그대로 갑니다. 원문은 [`prompts.txt`](prompts.txt)에 있으며, 실습에서는 복사해 넣지 않고 번호만 입력합니다.
-- 강의 뒤 Claude Code 확장(채팅 창)을 쓸 때도 아래쪽 입력란에 같은 번호를 넣을 수 있습니다. 실행해도 되는지 물으면 **Yes**를 누릅니다. 강의 실습은 터미널로 합니다.
+- 강의 뒤 Claude Code 확장(채팅 창, 설치는 위 Windows 5번)을 쓸 때도 채팅 창 아래 입력란에 같은 번호를 넣을 수 있습니다. 실행해도 되는지 물으면 **Yes**를 누릅니다. 강의 실습은 터미널로 합니다.
 - Claude 무료 계정의 경우 실습에서 실제 실행이 제한될 수 있습니다. 이때는 아래 명령으로 같은 계산을 볼 수 있습니다.
 
 ## Claude 없이 계산만 해 보기
