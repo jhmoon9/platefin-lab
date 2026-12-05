@@ -50,7 +50,9 @@ fi
 
 step "4/5 Claude Code 설치"
 if [ ! -x "$H/.local/bin/claude" ]; then
-    su - "$U" -c 'curl -fsSL https://claude.ai/install.sh | bash'
+    # ~/.local/bin을 PATH에 먼저 넣는다(3/5에서 ~/.bashrc에 넣었지만 이 셸에는 아직 없다). 없으면 설치 프로그램이
+    # 'PATH에 없음, echo ... >> ~/.bashrc를 실행하라'는 영문 안내를 띄워 참가자가 따라 입력할 수 있다.
+    su - "$U" -c 'export PATH="$HOME/.local/bin:$PATH"; curl -fsSL https://claude.ai/install.sh | bash'
 fi
 [ -x "$H/.local/bin/claude" ] || die "Claude Code를 설치하지 못했습니다. claude.ai 접속을 확인하십시오."
 
