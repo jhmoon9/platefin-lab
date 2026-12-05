@@ -196,7 +196,19 @@ function Install-PlatefinLab {
         Stop-With 'VS Code를 설치하지 못했습니다. code.visualstudio.com에서 받아 설치한 뒤 다시 실행하십시오. OpenFOAM과 Claude Code는 이미 설치되어 있습니다.'
         return
     }
+    $env:NODE_NO_WARNINGS = '1'    # VS Code 명령이 내는 영문 경고(DeprecationWarning) 줄을 숨긴다
     & $code --install-extension ms-vscode-remote.remote-wsl --force
+
+    # VS Code가 Ubuntu 창을 처음 열 때 쓰는 서버(약 250 MB)를 미리 넣는다. VS Code가 직접 받다가 멈추면
+    # '연결 중'만 보이고 이어 받지 못한다(2026-12-05 시험에서 11분 넘게 0바이트). 넣지 못해도 설치는 이어 간다.
+    $commit = "$(& $code --version 2>$null | Select-Object -Index 1)".Trim()
+    if ($commit -match '^[0-9a-f]{40}$') {
+        Say 'VS Code 서버를 Ubuntu 안에 미리 넣기(처음 한 번, 약 250 MB)'
+        & wsl.exe -d $Distro -u $u -- bash "$linuxHome/platefin-lab/install/vscode_server.sh" $commit
+        if ($LASTEXITCODE -ne 0) {
+            Note 'VS Code 서버를 미리 넣지 못했습니다. VS Code가 처음 열릴 때 직접 받습니다(몇 분 걸릴 수 있음).'
+        }
+    }
 
     Write-Host ''
     Write-Host '설치가 끝났습니다. VS Code가 실습 폴더(~/platefin-lab)를 엽니다.' -ForegroundColor Green
