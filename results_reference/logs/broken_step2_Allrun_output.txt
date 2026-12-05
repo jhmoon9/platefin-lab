@@ -1,0 +1,29 @@
+Running blockMesh on /home/user/platefin_kit/platefin_broken
+Running checkMesh on /home/user/platefin_kit/platefin_broken
+Running buoyantSimpleFoam on /home/user/platefin_kit/platefin_broken
+buoyantSimpleFoam FAILED. Last lines of log.buoyantSimpleFoam:
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Creating turbulence model
+
+
+
+--> FOAM FATAL ERROR: (openfoam-2512)
+cannot find file "/home/user/platefin_kit/platefin_broken/constant/turbulenceProperties"
+
+    From virtual Foam::autoPtr<Foam::ISstream> Foam::fileOperations::uncollatedFileOperation::readStream(Foam::regIOobject&, const Foam::fileName&, const Foam::word&, bool) const
+    in file global/fileOperations/uncollatedFileOperation/uncollatedFileOperation.C at line 629.
+
+FOAM exiting
+

@@ -1,0 +1,141 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2512 (OpenCFD)  |  Lecture 3 practice: plate-fin air passage (2D)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     buoyantSimpleFoam;   // steady SIMPLE, heat transfer, g = 0
+
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         2000;     // safety cap on SIMPLE iterations; the run stops
+                          // earlier when fvSolution/residualControl is met.
+                          // Keep endTime a multiple of writeInterval (500):
+                          // a run that reaches endTime without converging
+                          // saves its fields only at write times.
+deltaT          1;        // steady state: one "time step" = one iteration
+
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      1;        // keep only the newest result folder
+
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+// Shorter log: do not print the solver lines of every equation.
+// The residuals are still written every iteration to
+// postProcessing/solverInfo/0/solverInfo.dat (and plotted by post.py).
+DebugSwitches
+{
+    SolverPerformance   0;
+}
+
+// Results that the post-processing scripts read (postProcessing/<name>/0/)
+// All integrals are per 1 m of fin height (mesh depth D = 1 m).
+functions
+{
+    // Heat flow from the fins into the air: column "integral" [W/m]
+    wallHeatFlux
+    {
+        type            wallHeatFlux;
+        libs            (fieldFunctionObjects);
+        patches         (fins);
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    writeTime;
+        log             false;
+    }
+
+    // Mass flow rate through the inlet [kg/(s m)] (negative = inflow)
+    inletMassFlow
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        regionType      patch;
+        name            inlet;
+        operation       sum;
+        fields          (phi);
+        writeFields     false;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             false;
+    }
+
+    // Mass flow rate through the outlet [kg/(s m)] (mass balance check)
+    outletMassFlow
+    {
+        $inletMassFlow;
+        name            outlet;
+    }
+
+    // Mass-flow-weighted (bulk) temperature at the outlet [K]
+    outletBulkT
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        regionType      patch;
+        name            outlet;
+        operation       weightedAverage;
+        weightField     phi;
+        fields          (T);
+        writeFields     false;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             false;
+    }
+
+    // Area-averaged static pressure at inlet and outlet [Pa]
+    // p_rgh = p - rho*g*h equals p while g = 0; with gravity on, the
+    // p_rgh difference leaves out the hydrostatic part rho*g*dh.
+    inletMeanP
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        regionType      patch;
+        name            inlet;
+        operation       areaAverage;
+        fields          (p p_rgh T);
+        writeFields     false;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             false;
+    }
+
+    outletMeanP
+    {
+        $inletMeanP;
+        name            outlet;
+        fields          (p p_rgh);
+    }
+
+    // Initial residuals of every equation, every iteration
+    solverInfo
+    {
+        type            solverInfo;
+        libs            (utilityFunctionObjects);
+        fields          (U p_rgh h);
+        writeResidualFields false;
+    }
+
+    // Cell centres (C) written with the results, for the Python figures
+    cellCentres
+    {
+        type            writeCellCentres;
+        libs            (fieldFunctionObjects);
+        writeControl    writeTime;
+    }
+}
+
+
+// ************************************************************************* //

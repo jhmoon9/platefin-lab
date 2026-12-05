@@ -1,0 +1,71 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2512 (OpenCFD)  |  Lecture 3 practice: plate-fin air passage (2D)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// ONE air passage between two parallel fins of a plate-fin coil.
+//   x : flow direction        0 .. L   (L = flow length of the fin)
+//   y : across the gap        0 .. s   (fins at y = 0 and y = s)
+//   z : one cell, depth D = 1 m (front/back are "empty" -> 2D)
+// Because D = 1 m, every integrated result (heat rate, mass flow)
+// is directly "per 1 m of fin height": W/m and kg/(s m).
+
+scale   0.001;          // all lengths below are in mm
+
+L       50;             // flow length [mm]
+s       2;              // fin gap (fin pitch minus fin thickness) [mm]
+D       1000;           // depth = 1 m [mm]
+
+nx      200;            // cells along the flow
+ny      40;             // cells across the gap (finer next to both fins)
+
+vertices
+(
+    (0  0  0)    ($L 0  0)    ($L $s 0)    (0  $s 0)
+    (0  0  $D)   ($L 0  $D)   ($L $s $D)   (0  $s $D)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) ($nx $ny 1)
+    simpleGrading
+    (
+        1                                   // x: uniform
+        ((0.5 0.5 3) (0.5 0.5 0.3333333))   // y: 3x finer at both fins
+        1                                   // z: single cell
+    )
+);
+
+boundary
+(
+    inlet
+    {
+        type    patch;
+        faces   ((0 4 7 3));
+    }
+    outlet
+    {
+        type    patch;
+        faces   ((1 2 6 5));
+    }
+    fins
+    {
+        type    wall;
+        faces   ((0 1 5 4) (3 7 6 2));
+    }
+    frontAndBack
+    {
+        type    empty;
+        faces   ((0 3 2 1) (4 5 6 7));
+    }
+);
+
+
+// ************************************************************************* //

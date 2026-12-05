@@ -1,0 +1,41 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2512 (OpenCFD)  |  Lecture 3 practice: plate-fin air passage (2D)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+Uin             2;      // air velocity entering the passage [m/s]
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform ($Uin 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;         // uniform velocity profile
+        value           uniform ($Uin 0 0);
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    walls
+    {
+        type            noSlip;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //

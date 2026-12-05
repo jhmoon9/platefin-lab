@@ -1,0 +1,5 @@
+#!/bin/sh
+# Allclean: delete mesh, results and logs; keep 0/, constant/ and system/
+cd "$(dirname "$0")" || exit 1
+echo "Cleaning $(pwd)"
+rm -rf ./[1-9]* postProcessing constant/polyMesh results ./log.* ./*.foam

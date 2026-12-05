@@ -1,0 +1,24 @@
+﻿# platefin 요청문 (강의 3, 2026-12-18).
+# Claude Code에 /1 을 입력하고 Enter를 누르면 '요청문 1'이 그대로 들어갑니다. /2, /3, /4, /5 도 같습니다(선택: /6a, /6b).
+# 이 파일은 각 번호가 무엇을 요청하는지 보여 주는 원문입니다. 복사해서 붙여 넣어도 결과는 같습니다.
+
+# 요청문 1: 케이스 파악 (읽기만)
+이 폴더는 OpenFOAM v2512(openfoam.com) 실습 키트다. platefin 케이스의 형상, 경계조건, 공기 물성, 격자, 솔버를 표 하나로 정리하고, 항목마다 설비 엔지니어가 알아듣게 짧은 우리말 풀이를 붙여 줘. 파일을 고치거나 실행하지는 마.
+
+# 요청문 2: 기준 케이스 실행과 판정
+platefin 폴더에서 sh Allrun 을 실행해 줘. 끝나면 수렴 여부와 반복 수, 휜에서 공기로 간 열량 Q_wall, 에너지 수지 오차 EB_err(Q_wall과 공기가 실어 나간 열량의 차이를 Q_wall로 나눈 값), 입구면을 거슬러 나가는 전도 열량 Q_in, Q_in까지 더한 뒤 남는 차이 closure, 압력 강하, 출구 온도를 단위와 함께 표로 보고하고, 에너지 수지 오차가 2 % 미만인지 판정해 줘. 숫자는 Allrun 출력 표나 platefin/results/summary.csv 에서만 옮겨 줘.
+
+# 요청문 3: 손계산 비교
+python3 scripts/hand_calc.py --csv platefin/results/summary.csv 를 실행해(platefin/results/summary.csv 가 없으면 results_reference/summary_sweep.csv 를 대신 써 줘) CFD와 손계산(Nu = 7.54, Edwards 식, Shah and London 압력 강하)의 차이를 표로 정리하고, 차이가 생기는 이유를 설비 엔지니어에게 설명하듯 세 문장으로 써 줘.
+
+# 요청문 4: 풍속 1, 2, 3 m/s 비교
+bash scripts/sweep.sh 를 실행해 풍속 1, 2, 3 m/s 결과를 비교해 줘. 풍속을 1에서 3 m/s로 올릴 때 열량과 압력 강하가 각각 몇 배가 되는지 runs/results/summary.csv 로 계산하고, 세 풍속의 에너지 수지 오차가 모두 2 % 미만인지 확인한 뒤, 팬 동력 관점에서 무엇을 뜻하는지 두 문장으로 정리해 줘. 그림 파일은 열지 마.
+
+# 요청문 5: 오류 케이스 고치기
+platefin_broken 케이스는 실행되지 않는다. 이 실습 환경의 OpenFOAM은 v2512(openfoam.com)이다. platefin_broken 폴더에서 sh Allrun 을 실행해 로그의 오류 메시지를 읽고 원인을 찾아 고쳐 줘. 고친 뒤 다시 실행해 platefin 과 결과가 같은지 확인하고, 오류 메시지와 바꾼 내용을 짝지어 보여 줘.
+
+# 요청문 6A (선택): 격자 가로세로 2배
+platefin 을 platefin_fine 으로 복사하고 system/blockMeshDict 의 nx, ny 를 2배(400, 80)로 바꿔 sh Allrun 을 실행한 뒤, 기준 격자와 비교해 Q_wall, 압력 강하, 출구 온도, 에너지 수지 오차가 몇 % 바뀌는지 표로 보여 주고, 칸 크기를 바꾸어도 결과가 비슷한지(격자 민감도) 판단해 줘.
+
+# 요청문 6B (선택): 휜 간격 1.5 mm
+platefin 을 platefin_s15 로 복사하고 system/blockMeshDict 의 휜 간격 s 를 1.5 로 바꿔 sh Allrun 을 실행한 뒤, 기준 케이스와 열량, 압력 강하, 출구 온도를 비교해 줘. 결과가 유로 1개당 값이라는 점도 한 문장으로 밝혀 줘.

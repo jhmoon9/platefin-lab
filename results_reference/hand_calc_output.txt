@@ -1,0 +1,8 @@
+Hand calculation: s = 2 mm, L = 50 mm, Dh = 2s, air Cp = 1005, mu = 1.85e-05, Pr = 0.71, Tin = 20.00 C, Tfin = 50.00 C
+Heat rates in W per 1 m of fin height.
+
+case           U     Re       x* |  Nu_fd  Nu_Edw  Tout_E |  Q_7.54   Q_Edw |  dp_fd dp_dev dp_hot
+U=1         1.00    257   0.0685 |   7.54   7.940   46.60 |   62.58   63.52 |   2.78   3.16   3.46
+U=2         2.00    514   0.0343 |   7.54   8.300   40.38 |   92.31   97.36 |   5.55   7.06   7.68
+U=3         3.00    771   0.0228 |   7.54   8.636   36.37 |  107.02  117.30 |   8.33  11.67  12.64
+  Nu_fd = 7.54 (fully developed), Nu_Edw = Eq. (8-64), dp_dev = Shah and London, dp_hot = dp_dev + heating estimate

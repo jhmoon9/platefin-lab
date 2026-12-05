@@ -1,0 +1,47 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2512 (OpenCFD)  |  Lecture 3 practice: plate-fin air passage (2D)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Air as an ideal gas with constant cp, mu and Pr.
+// Density follows rho = p/(R T), R = 8314.47/28.96 = 287.1 J/(kg K),
+// so the air expands (and speeds up a little) as it is heated.
+
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       28.96;      // [g/mol]
+    }
+    thermodynamics
+    {
+        Cp              1005;       // [J/(kg K)]
+        Hf              0;
+    }
+    transport
+    {
+        mu              1.85e-05;   // [Pa s]   air near 300 K
+        Pr              0.71;       // [-]  -> k = mu*Cp/Pr = 0.0262 W/(m K)
+    }
+}
+
+
+// ************************************************************************* //

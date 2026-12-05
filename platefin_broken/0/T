@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2512 (OpenCFD)  |  Lecture 3 practice: plate-fin air passage (2D)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+Tin             293.15;     // inlet air 20 C [K]
+Tfin            323.15;     // fin surface 50 C [K] (fin efficiency = 1)
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform $Tin;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform $Tin;
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    fins
+    {
+        type            fixedValue;         // isothermal fin surface
+        value           uniform $Tfin;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //

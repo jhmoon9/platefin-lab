@@ -1,0 +1,36 @@
+Results per 1 m of fin height (2D passage, depth 1 m)
+case     cells     U  Re_Dh   Q_wall   Q_bulk EB_err   Q_in closure     dp   T_out Nu_LMTD  iter conv   cpu
+               [m/s]    [-]    [W/m]    [W/m]    [%]  [W/m]     [%]   [Pa]     [C]     [-]              [s]
+iso_U1    8000  1.00    257    0.001   -0.000      - -0.000       -  3.243  20.000       -   242  yes   1.7
+iso_U2    8000  2.00    514    0.003   -0.003      - -0.000       -  7.317  19.999       -   270  yes   1.8
+iso_U3    8000  3.00    771    0.005   -0.012      - -0.000       - 12.190  19.998       -   278  yes   1.9
+iso_U2c   2000  2.00    514    0.003   -0.003      - -0.000       -  7.207  19.999       -   122  yes   0.2
+iso_U2f  32000  2.00    514    0.003   -0.003      - -0.000       -  7.393  19.999       -   668  yes  25.0
+Q_bulk = mdot*cp*(T_out - T_in); EB_err = (Q_wall - Q_bulk)/Q_wall
+Q_in = heat conducted back out through the inlet face; closure = (Q_wall - Q_bulk - Q_in)/Q_wall
+dp = p_in - p_out (area averages); cpu = solver ExecutionTime
+Wrote iso_results/summary.csv and PNG figures
+
+Hand calculation: s = 2 mm, L = 50 mm, Dh = 2s, air Cp = 1005, mu = 1.85e-05, Pr = 0.71, Tin = 20.00 C, Tfin = 20.00 C
+Heat rates in W per 1 m of fin height.
+
+case           U     Re       x* |  Nu_fd  Nu_Edw  Tout_E |  Q_7.54   Q_Edw |  dp_fd dp_dev dp_hot
+iso_U1      1.00    257   0.0685 |   7.54   7.940   20.00 |    0.00    0.00 |   2.78   3.16   3.16
+iso_U2      2.00    514   0.0343 |   7.54   8.300   20.00 |    0.00    0.00 |   5.55   7.06   7.06
+iso_U3      3.00    771   0.0228 |   7.54   8.636   20.00 |    0.00    0.00 |   8.33  11.67  11.67
+iso_U2c     2.00    514   0.0343 |   7.54   8.300   20.00 |    0.00    0.00 |   5.55   7.06   7.06
+iso_U2f     2.00    514   0.0343 |   7.54   8.300   20.00 |    0.00    0.00 |   5.55   7.06   7.06
+  Nu_fd = 7.54 (fully developed), Nu_Edw = Eq. (8-64), dp_dev = Shah and London, dp_hot = dp_dev + heating estimate
+
+CFD versus hand calculation (difference in % of the hand value)
+case        Q_wall  Q_bulk   EB% |  Nu_w  Nu_b >=7.54?  vsEdw | QvsEdw  dTout | dp_CFD  vsDev  vsHot
+iso_U1        0.00   -0.00     - |     -     -       -      - |      -  +0.00 |   3.24   +2.7   +2.7
+iso_U2        0.00   -0.00     - |     -     -       -      - |      -  -0.00 |   7.32   +3.7   +3.7
+iso_U3        0.01   -0.01     - |     -     -       -      - |      -  -0.00 |  12.19   +4.4   +4.4
+iso_U2c       0.00   -0.00     - |     -     -       -      - |      -  -0.00 |   7.21   +2.1   +2.1
+iso_U2f       0.00   -0.00     - |     -     -       -      - |      -  -0.00 |   7.39   +4.8   +4.8
+  Nu_w = Nu_LMTD of the Allrun table (from Q_wall). Nu_b = the same from Q_bulk,
+  i.e. from the outlet bulk temperature, the definition used by Edwards: vsEdw uses Nu_b.
+  EB% = (Q_wall - Q_bulk)/Q_wall; QvsEdw compares Q_bulk; dTout = T_out(CFD) - T_out(Edwards) [K].
+  Expected: Nu_b >= 7.54 and a few % above Edwards (flat inlet profile); dp_CFD above
+  dp_dev because the air is heated (expands) and the inlet corner adds a pressure peak.

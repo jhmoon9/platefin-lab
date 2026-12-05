@@ -1,0 +1,29 @@
+{
+  "name": "강의 3 실습: OpenFOAM v2512 + Claude Code",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "waitFor": "postCreateCommand",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.fontSize": 15,
+        "editor.fontSize": 15,
+        "workbench.startupEditor": "none",
+        "workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" },
+        "files.exclude": {
+          "**/.git": true,
+          ".devcontainer": true,
+          ".claude": true,
+          ".gitattributes": true,
+          "install": true
+        }
+      }
+    }
+  }
+}

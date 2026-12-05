@@ -1,0 +1,48 @@
+#!/bin/sh
+# Allrun: mesh -> mesh check -> solver -> post-processing (OpenFOAM v2512)
+# Run with sh Allrun. Every run starts from a clean case.
+cd "$(dirname "$0")" || exit 1
+
+case "$(pwd)" in
+    *" "*)
+        echo "The folder path contains a space, which OpenFOAM cannot handle:"
+        echo "    $(pwd)"
+        echo "Copy the kit to a path without spaces, e.g. ~/platefin_kit"
+        exit 1 ;;
+esac
+if ! command -v buoyantSimpleFoam > /dev/null 2>&1
+then
+    echo "OpenFOAM is not loaded. Type this first, then run again:"
+    echo "    source /usr/lib/openfoam/openfoam2512/etc/bashrc"
+    exit 1
+fi
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+sh ./Allclean > /dev/null
+
+runApplication blockMesh || { echo "blockMesh FAILED: see log.blockMesh"; exit 1; }
+
+runApplication checkMesh
+grep -q "Mesh OK." log.checkMesh || echo "WARNING: checkMesh reports problems (see log.checkMesh)"
+
+app=$(getApplication)
+if ! runApplication "$app"
+then
+    echo "$app FAILED. Last lines of log.$app:"
+    tail -n 25 "log.$app"
+    exit 1
+fi
+if grep -q "SIMPLE solution converged" "log.$app"
+then
+    grep "SIMPLE solution converged" "log.$app"
+else
+    echo "WARNING: not converged before endTime (see log.$app)"
+fi
+# CPU time only: the ClockTime next to it in the log can jump under WSL
+grep "^ExecutionTime" "log.$app" | tail -n 1 | awk '{print "ExecutionTime = " $3 " s (CPU time of the solver)"}'
+
+# Python post-processing (table + figures in ./results), skipped if NO_POST=1
+if [ -z "${NO_POST:-}" ] && [ -f ../scripts/post.py ]
+then
+    python3 ../scripts/post.py . -o results
+fi

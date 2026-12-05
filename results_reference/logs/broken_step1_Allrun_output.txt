@@ -1,0 +1,29 @@
+Running blockMesh on /home/user/platefin_kit/platefin_broken
+Running checkMesh on /home/user/platefin_kit/platefin_broken
+Running buoyantSimpleFoam on /home/user/platefin_kit/platefin_broken
+buoyantSimpleFoam FAILED. Last lines of log.buoyantSimpleFoam:
+Selecting thermodynamics package 
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+Reading field U
+
+
+
+--> FOAM FATAL IO ERROR: (openfoam-2512)
+Cannot find patchField entry for fins
+
+file: 0/U/boundaryField at line 23 to 36.
+
+    From void Foam::GeometricBoundaryField<Type, PatchField, GeoMesh>::readField(const Internal&, const Foam::dictionary&) [with Type = Foam::Vector<double>; PatchField = Foam::fvPatchField; GeoMesh = Foam::volMesh; Foam::GeometricBoundaryField<Type, PatchField, GeoMesh>::Internal = Foam::DimensionedField<Foam::Vector<double>, Foam::volMesh>]
+    in file ./src/OpenFOAM/lnInclude/GeometricBoundaryField.C at line 321.
+
+FOAM exiting
+

@@ -1,0 +1,20 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2512 (OpenCFD)  |  Lecture 3 practice: plate-fin air passage (2D)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      turbulenceProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Re_Dh = 250-800 in a 2 mm gap: laminar flow, no turbulence model.
+// (OpenFOAM Foundation v8+ calls this file "momentumTransport";
+//  the OpenCFD version used here needs the name "turbulenceProperties".)
+
+simulationType  laminar;
+
+
+// ************************************************************************* //

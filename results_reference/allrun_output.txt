@@ -1,0 +1,13 @@
+Running blockMesh on /home/user/platefin_kit/platefin
+Running checkMesh on /home/user/platefin_kit/platefin
+Running buoyantSimpleFoam on /home/user/platefin_kit/platefin
+SIMPLE solution converged in 219 iterations
+ExecutionTime = 1.49 s (CPU time of the solver)
+Results per 1 m of fin height (2D passage, depth 1 m)
+case      cells     U  Re_Dh   Q_wall   Q_bulk EB_err   Q_in closure     dp   T_out Nu_LMTD  iter conv   cpu
+                [m/s]    [-]    [W/m]    [W/m]    [%]  [W/m]     [%]   [Pa]     [C]     [-]              [s]
+platefin   8000  2.00    514   99.037   98.434  0.609  0.595   0.008  8.081  40.607   8.525   219  yes   1.5
+Q_bulk = mdot*cp*(T_out - T_in); EB_err = (Q_wall - Q_bulk)/Q_wall
+Q_in = heat conducted back out through the inlet face; closure = (Q_wall - Q_bulk - Q_in)/Q_wall
+dp = p_in - p_out (area averages); cpu = solver ExecutionTime
+Wrote results/summary.csv and PNG figures

@@ -1,0 +1,60 @@
+ExecutionTime = 1.45 s  ClockTime = 1 s
+
+Time = 212
+
+time step continuity errors : sum local = 7.9707469e-07, global = 1.5633593e-07, cumulative = -0.0041697539
+rho min/max : 1.0778539 1.1883213
+ExecutionTime = 1.45 s  ClockTime = 1 s
+
+Time = 213
+
+time step continuity errors : sum local = 7.8649228e-07, global = 1.4062332e-07, cumulative = -0.0041696132
+rho min/max : 1.0778539 1.1883213
+ExecutionTime = 1.46 s  ClockTime = 1 s
+
+Time = 214
+
+time step continuity errors : sum local = 7.7959921e-07, global = 1.2695953e-07, cumulative = -0.0041694863
+rho min/max : 1.0778539 1.1883213
+ExecutionTime = 1.46 s  ClockTime = 1 s
+
+Time = 215
+
+time step continuity errors : sum local = 7.5376521e-07, global = 9.3721647e-08, cumulative = -0.0041693926
+rho min/max : 1.0778539 1.1883213
+ExecutionTime = 1.47 s  ClockTime = 1 s
+
+Time = 216
+
+time step continuity errors : sum local = 7.2766888e-07, global = 5.9573688e-08, cumulative = -0.004169333
+rho min/max : 1.0778539 1.1883213
+ExecutionTime = 1.48 s  ClockTime = 1 s
+
+Time = 217
+
+time step continuity errors : sum local = 6.8766129e-07, global = 2.0214307e-08, cumulative = -0.0041693128
+rho min/max : 1.0778539 1.1883213
+ExecutionTime = 1.48 s  ClockTime = 1 s
+
+Time = 218
+
+time step continuity errors : sum local = 6.5730532e-07, global = -2.4016828e-08, cumulative = -0.0041693368
+rho min/max : 1.0778539 1.1883213
+ExecutionTime = 1.49 s  ClockTime = 1 s
+
+Time = 219
+
+time step continuity errors : sum local = 6.3319187e-07, global = -5.5588717e-08, cumulative = -0.0041693924
+rho min/max : 1.0778539 1.1883213
+ExecutionTime = 1.49 s  ClockTime = 1 s
+
+
+SIMPLE solution converged in 219 iterations
+
+writeCellCentres cellCentres write:
+    writing cell-centres field C to 219
+    Writing the x component field of the cell-centres Cx to 219
+    Writing the y component field of the cell-centres Cy to 219
+    Writing the z component field of the cell-centres Cz to 219
+End
+

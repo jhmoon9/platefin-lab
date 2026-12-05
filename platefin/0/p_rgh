@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2512 (OpenCFD)  |  Lecture 3 practice: plate-fin air passage (2D)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// The solver works with p_rgh = p - rho*g.h. With g = 0, p_rgh equals p.
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 1e5;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedFluxPressure;  // velocity is given here
+        value           $internalField;
+    }
+    outlet
+    {
+        type            fixedValue;         // outlet static pressure [Pa]
+        value           uniform 1e5;
+    }
+    fins
+    {
+        type            fixedFluxPressure;
+        value           $internalField;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //
