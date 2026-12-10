@@ -7,7 +7,7 @@ case "$(pwd)" in
     *" "*)
         echo "The folder path contains a space, which OpenFOAM cannot handle:"
         echo "    $(pwd)"
-        echo "Copy the kit to a path without spaces, e.g. ~/platefin_kit"
+        echo "Copy the kit to a path without spaces, e.g. ~/platefin-lab"
         exit 1 ;;
 esac
 if ! command -v buoyantSimpleFoam > /dev/null 2>&1
@@ -16,7 +16,8 @@ then
     echo "    source /usr/lib/openfoam/openfoam2512/etc/bashrc"
     exit 1
 fi
-. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+# 2> /dev/null hides only the "No OpenFOAM tutorials?" notice (the tutorials package is not installed)
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions" 2> /dev/null
 
 sh ./Allclean > /dev/null
 

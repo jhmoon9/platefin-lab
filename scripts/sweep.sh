@@ -24,7 +24,7 @@ case "$KIT" in
     *" "*)
         echo "The folder path contains a space, which OpenFOAM cannot handle:"
         echo "    $KIT"
-        echo "Copy the kit to a path without spaces, e.g. ~/platefin_kit"
+        echo "Copy the kit to a path without spaces, e.g. ~/platefin-lab"
         exit 1 ;;
 esac
 if ! command -v buoyantSimpleFoam > /dev/null 2>&1

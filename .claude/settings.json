@@ -1,5 +1,6 @@
 {
   "model": "sonnet",
+  "autoCompactWindow": 400000,
   "env": {
     "DISABLE_AUTOUPDATER": "1"
   },

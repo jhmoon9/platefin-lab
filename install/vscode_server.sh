@@ -24,7 +24,7 @@ if ! gzip -t "$T" 2> /dev/null; then
 fi
 if ! gzip -t "$T" 2> /dev/null; then
     rm -f "$T"
-    echo "!! VS Code 서버를 받지 못했습니다(update.code.visualstudio.com 접속을 확인하십시오)." >&2
+    echo "VS Code 서버를 받지 못했습니다(update.code.visualstudio.com 접속을 확인하십시오)." >&2
     exit 1
 fi
 rm -rf "$D.tmp"

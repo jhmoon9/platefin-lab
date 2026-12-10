@@ -18,7 +18,7 @@ die() { printf '\n!! %s\n' "$*" >&2; exit 1; }
 H="$(getent passwd "$U" | cut -d: -f6)"
 [ -n "$H" ] && [ -d "$H" ] || die "Ubuntu 사용자 $U 를 찾지 못했습니다."
 
-step "1/5 기본 도구와 Python 부품(numpy, matplotlib)"
+step "4-1 기본 도구와 Python 부품(numpy, matplotlib)"
 # zstd가 있으면 Claude Code 설치 스크립트가 압축본(약 150 MB)을 받는다(없으면 약 430 MB). 강의장 와이파이를 아끼려고 먼저 깐다.
 PKGS="ca-certificates curl git zstd python3-numpy python3-matplotlib"
 if dpkg -s $PKGS > /dev/null 2>&1; then
@@ -28,7 +28,7 @@ else
     apt-get install -y $PKGS
 fi
 
-step "2/5 OpenFOAM v2512(openfoam.com) 설치"
+step "4-2 OpenFOAM v2512(openfoam.com) 설치"
 if [ ! -f "$OF_BASHRC" ]; then
     # 이름에 버전이 든 패키지(openfoam2512)를 쓴다. 버전 없는 openfoam-default는 더 새 판을 설치한다.
     curl -fsSL https://dl.openfoam.com/add-debian-repo.sh | bash
@@ -37,7 +37,7 @@ if [ ! -f "$OF_BASHRC" ]; then
 fi
 [ -f "$OF_BASHRC" ] || die "OpenFOAM v2512를 설치하지 못했습니다. 회사망에서는 dl.openfoam.com과 sourceforge.net 접속이 제한될 수 있습니다."
 
-step "3/5 ~/.bashrc에 두 줄 추가(Claude Code 경로, OpenFOAM 환경)"
+step "4-3 ~/.bashrc에 두 줄 추가(Claude Code 경로, OpenFOAM 환경)"
 if ! grep -q 'platefin-lab' "$H/.bashrc" 2>/dev/null; then
     cat >> "$H/.bashrc" <<'EOF'
 
@@ -48,15 +48,15 @@ EOF
     chown "$U": "$H/.bashrc"
 fi
 
-step "4/5 Claude Code 설치"
+step "4-4 Claude Code 설치"
 if [ ! -x "$H/.local/bin/claude" ]; then
-    # ~/.local/bin을 PATH에 먼저 넣는다(3/5에서 ~/.bashrc에 넣었지만 이 셸에는 아직 없다). 없으면 설치 프로그램이
+    # ~/.local/bin을 PATH에 먼저 넣는다(4-3에서 ~/.bashrc에 넣었지만 이 셸에는 아직 없다). 없으면 설치 프로그램이
     # 'PATH에 없음, echo ... >> ~/.bashrc를 실행하라'는 영문 안내를 띄워 참가자가 따라 입력할 수 있다.
     su - "$U" -c 'export PATH="$HOME/.local/bin:$PATH"; curl -fsSL https://claude.ai/install.sh | bash'
 fi
 [ -x "$H/.local/bin/claude" ] || die "Claude Code를 설치하지 못했습니다. claude.ai 접속을 확인하십시오."
 
-step "5/5 실습 저장소(~/platefin-lab)"
+step "4-5 실습 저장소(~/platefin-lab)"
 D="$H/platefin-lab"
 if [ ! -f "$D/prompts.txt" ]; then
     if [ -n "$SRC" ] && [ -f "$SRC/prompts.txt" ]; then
@@ -86,7 +86,7 @@ if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
     except (OSError, ValueError):
-        print("~/.claude.json을 읽지 못해 폴더 신뢰 표시를 건너뜁니다(처음 실행할 때 Yes, I trust this folder를 고릅니다).")
+        print("~/.claude.json을 읽지 못해 폴더 신뢰 표시를 건너뜁니다(처음 실행할 때 ↓ 화살표로 Yes, I trust this folder를 고른 뒤 Enter를 누릅니다. Enter만 누르면 No, exit로 꺼집니다).")
         sys.exit(0)
 data.setdefault("projects", {}).setdefault(ws, {})["hasTrustDialogAccepted"] = True
 with open(path, "w", encoding="utf-8") as f:

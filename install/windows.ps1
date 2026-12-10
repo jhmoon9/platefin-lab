@@ -40,6 +40,7 @@ function Install-PlatefinLab {
 
     Write-Host 'platefin-lab 설치: WSL 2, Ubuntu 24.04, OpenFOAM v2512, Claude Code, VS Code' -ForegroundColor Cyan
     Write-Host '인터넷 속도에 따라 수십 분 걸릴 수 있습니다. 창을 닫지 마십시오.'
+    Write-Host '관리자 확인 창과 Ubuntu 영문 이름·암호를 물을 때까지는 자리를 지켜 주십시오.'
     Write-Host '노트북은 되도록 전원에 연결하고, 덮개를 닫지 마십시오(덮개를 닫으면 설치가 멈춥니다).'
 
     # 설치하는 동안 노트북이 저절로 절전 상태가 되지 않게 한다(화면은 꺼져도 된다). 끝나면 원래대로 돌린다.
@@ -72,7 +73,7 @@ function Install-PlatefinLab {
     # ── 1. WSL 켜기(관리자 확인 한 번) ────────────────────────────────────
     & wsl.exe --version *> $null
     if ($LASTEXITCODE -ne 0) {
-        Say '1/5 WSL 켜기: 관리자 확인 창이 뜨면 [예]를 누릅니다.'
+        Say '1/5 WSL 켜기: 관리자 확인 창이 뜨면 바로 [예]를 누릅니다(2분쯤 두면 저절로 취소됩니다).'
         try {
             $p = Start-Process -FilePath 'wsl.exe' -ArgumentList '--install', '--no-distribution' -Verb RunAs -Wait -PassThru -ErrorAction Stop
             if ($p.ExitCode -ne 0) {
@@ -80,8 +81,9 @@ function Install-PlatefinLab {
                 $p = Start-Process -FilePath 'wsl.exe' -ArgumentList '--install', '-d', $Distro, '--no-launch' -Verb RunAs -Wait -PassThru -ErrorAction Stop
             }
         } catch {
-            # 관리자 확인 창에서 [아니요]를 눌렀거나, 관리자 아이디·암호를 묻는 창(관리자 권한이 없는 회사 노트북)을 닫은 경우
-            Stop-With '관리자 확인이 취소되었습니다. 이 PC에 관리자 권한이 없으면 WSL을 켤 수 없습니다.'
+            # 관리자 확인 창에서 [아니요]를 눌렀거나, 창을 그냥 두어 저절로 취소되었거나(2026-12-09 리허설: 약 2분),
+            # 관리자 아이디·암호를 묻는 창(관리자 권한이 없는 회사 노트북)을 닫은 경우
+            Stop-With '관리자 확인 창이 취소되었습니다. 창을 놓쳤으면 같은 한 줄을 한 번 더 실행하고 [예]를 누르십시오. 관리자 권한이 없는 PC(회사 노트북 등)에서는 WSL을 켤 수 없습니다.'
             return
         }
         & wsl.exe --version *> $null
